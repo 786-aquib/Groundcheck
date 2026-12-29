@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Supported",
+    "reference": "Customers may cancel their subscription at any time.",
+    "answer": "Customers may end their subscription whenever they want.",
+    "expected": ["SUPPORTED"]
+  },
+  {
+    "name": "Invented benefit",
+    "reference": "Members receive a monthly newsletter.",
+    "answer": "Members receive free express shipping.",
+    "expected": ["UNSUPPORTED"]
+  },
+  {
+    "name": "Mixed",
+    "reference": "Items must be unused. Items must be in their original packaging. Refunds take 7 days.",
+    "answer": "Items must be unused and shipping is free. Refunds take 2 days.",
+    "required": ["Items must be unused.", "Items must be in their original packaging."],
+    "missing": ["Items must be in their original packaging."],
+    "expected": ["SUPPORTED", "UNSUPPORTED", "CONTRADICTED"]
+  },
+  {
+    "name": "Negation",
+    "reference": "Gift cards cannot be refunded.",
+    "answer": "Gift cards can be refunded.",
+    "expected": ["CONTRADICTED"]
+  },
+  {
+    "name": "Off topic",
+    "reference": "Invoices are available online.",
+    "answer": "The museum opens at noon.",
+    "expected": ["UNSUPPORTED"]
+  }
+]
