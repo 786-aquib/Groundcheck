@@ -10,6 +10,8 @@ From the repository root with [uv](https://docs.astral.sh/uv/) installed, run
 uv run python -m groundcheck --demo
 ```
 
+Each demo shows the original document, a customer question for context, the sample LLM response and the checks. The checker only receives the document, response and any required facts. PASS means the verdicts and omissions match the hand-written expectations, even when the response contains errors. The text demo exits with code 1 on a mismatch. Use `--demo --json` for raw reports.
+
 The first run installs Python dependencies and downloads about 315 MiB of model assets from Hugging Face. No API key or GPU is needed. Inference runs locally. After setup you can run offline with `HF_HUB_OFFLINE=1 uv run --offline python -m groundcheck --demo`.
 
 To check your own UTF-8 files, run

@@ -4,6 +4,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .checker import Checker
+from .display import show_case
 from .model import MiniLM
 
 
@@ -46,21 +47,23 @@ def main():
     except Exception as exc:  # noqa: BLE001 - CLI boundary for native runtime errors
         parser.exit(1, f"Cannot load MiniLM. First use requires a download. {exc}\n")
     reports = {}
-    for case in cases:
+    passed = 0
+    if args.demo and not args.json:
+        print(
+            "Groundcheck compares each sample LLM response with the original document."
+        )
+        print("PASS means the checker found the expected verdicts and omissions.")
+    for index, case in enumerate(cases, 1):
         report = checker.check(
             case["reference"], case["answer"], tuple(case.get("required", []))
         )
         reports[case["name"]] = asdict(report)
-        if not args.json:
-            print(f"\n{case['name']}")
-            for item in report.findings:
-                print(f"  {item.verdict}  {item.claim}\n    {item.reason}")
-                for passage in item.evidence:
-                    print(f"    > {passage}")
-            for fact in report.missing:
-                print(f"  MISSING  {fact}")
-            if not report.findings:
-                print("  No claims found")
+        if not args.json and show_case(case, report, index, len(cases)):
+            passed += 1
+    if args.demo and not args.json:
+        print(f"\n{passed}/{len(cases)} examples matched expectations.")
+        if passed != len(cases):
+            raise SystemExit(1)
     if args.json:
         print(json.dumps(reports, indent=2))
 
